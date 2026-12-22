@@ -1,3 +1,4 @@
+import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.model_selection import train_test_split
@@ -22,7 +23,7 @@ class MaximSentimentModel:
     """Model klasifikasi sentimen ulasan Maxim menggunakan TF-IDF dan Multinomial Naïve Bayes."""
 
     def __init__(self, alpha: float = 1.0, test_size: float = 0.2, random_state: int = 42):
-        self.vectorizer = TfidfVectorizer(ngram_range=(1, 2))
+        self.vectorizer = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True)
         self.classifier = MultinomialNB(alpha=alpha, fit_prior=False)  # alpha=1.0 -> Laplace Smoothing, fit_prior=False atasi imbalance
         self.test_size = test_size
         self.random_state = random_state
@@ -46,7 +47,9 @@ class MaximSentimentModel:
         X_train = self.vectorizer.fit_transform(X_train_raw)
         X_test = self.vectorizer.transform(X_test_raw)
 
-        sample_weights = compute_sample_weight(class_weight="balanced", y=y_train)
+        # Bobot kelas teredam (akar kuadrat) agar kelas minoritas tetap terdeteksi
+        # tanpa over-amplifikasi ekstrem yang membuat ulasan positif salah terprediksi Netral
+        sample_weights = np.sqrt(compute_sample_weight(class_weight="balanced", y=y_train))
         self.classifier.fit(X_train, y_train, sample_weight=sample_weights)
         y_pred = self.classifier.predict(X_test)
         self.is_trained = True
