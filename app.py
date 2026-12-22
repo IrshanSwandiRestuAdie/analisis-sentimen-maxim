@@ -331,7 +331,7 @@ st.markdown(
         <div class="hero-subtitle">Klasifikasi ulasan pengguna Google Play Store menjadi kelas Positif, Netral, dan Negatif secara otomatis.</div>
         <div class="badge-row">
             <span class="hero-badge">Google Play Scraping</span>
-            <span class="hero-badge">6 Tahap Preprocessing (Nazief &amp; Adriani)</span>
+            <span class="hero-badge">6 Tahap Preprocessing</span>
             <span class="hero-badge">TF-IDF (1-2 Gram)</span>
             <span class="hero-badge">Multinomial Naïve Bayes</span>
         </div>
@@ -368,7 +368,7 @@ with st.sidebar:
     st.markdown("### Tentang Aplikasi")
     st.caption(
         "Aplikasi web analisis sentimen ulasan aplikasi Maxim di Google Play Store "
-        "menggunakan 6 tahap preprocessing teks (Sastrawi — Nazief & Adriani), "
+        "menggunakan 6 tahap preprocessing teks, "
         "pembobotan TF-IDF, dan Multinomial Naïve Bayes (Laplace Smoothing α = 1.0)."
     )
 
@@ -558,7 +558,7 @@ with tab1:
 # TAB 2: PREPROCESSING (6 TAHAP)
 # ==========================================================
 with tab2:
-    st.markdown("#### Preprocessing Teks (6 Tahap — Nazief & Adriani)")
+    st.markdown("#### Preprocessing Teks")
     st.markdown(
         """
         <div class="flow-box">
@@ -574,7 +574,7 @@ with tab2:
     p_col1, p_col2 = st.columns([1.6, 1.0])
     with p_col1:
         run_prep_btn = st.button(
-            "Jalankan 6 Tahap Preprocessing (Nazief & Adriani)",
+            "Jalankan 6 Tahap Preprocessing",
             type="primary",
             disabled=(df_prep is None or df_prep.empty),
             width="stretch",
@@ -810,7 +810,7 @@ with tab4:
                         ("3. Tokenizing", str(steps["3_tokenizing"])),
                         ("4. Normalisasi Bahasa", str(steps["4_normalisasi"])),
                         ("5. Stopword Removal", str(steps["5_stopword_removal"])),
-                        ("6. Stemming (Nazief & Adriani)", str(steps["6_stemming"])),
+                        ("6. Stemming", str(steps["6_stemming"])),
                         ("→ Teks Siap Uji (TF-IDF)", f"'{steps['hasil_akhir']}'"),
                     ]
                     st.table(pd.DataFrame(step_rows, columns=["Tahap", "Hasil"]))
