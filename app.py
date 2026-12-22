@@ -775,9 +775,9 @@ with tab4:
             conf = probs.get(pred, 0.0) * 100
 
             meta_map = {
-                "Positif": ("pred-positif", "😊"),
-                "Netral": ("pred-netral", "😐"),
-                "Negatif": ("pred-negatif", "😞"),
+                "Positif": ("pred-positif"),
+                "Netral": ("pred-netral"),
+                "Negatif": ("pred-negatif"),
             }
             css_class, emoji = meta_map.get(pred, ("pred-netral", "🔍"))
 
