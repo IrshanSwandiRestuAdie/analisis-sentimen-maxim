@@ -75,8 +75,8 @@ st.markdown(
             border-color: #DC2626;
         }
         div[data-testid="stMetric"] {
-            background-color: #F8FAFC;
-            border: 1px solid #E2E8F0;
+            background-color: var(--secondary-background-color);
+            border: 1px solid rgba(128, 128, 128, 0.25);
             padding: 0.75rem 1rem;
             border-radius: 10px;
         }
@@ -270,10 +270,10 @@ with tab1:
         st.markdown("**A. Scraping Google Play Store**")
         scrape_count = st.number_input(
             "Jumlah Ulasan",
-            min_value=10,
+            min_value=50,
             max_value=5000,
             value=1000,
-            step=100,
+            step=50,
             key="scrape_count_input",
         )
         if st.button("Scraping Google Play Store", type="primary", width="stretch"):
