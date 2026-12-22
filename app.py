@@ -744,13 +744,13 @@ with tab4:
     with st.container(border=True):
         st.caption("Coba contoh cepat:")
         ex1, ex2, ex3 = st.columns(3)
-        if ex1.button("😊 Contoh Positif", width="stretch"):
+        if ex1.button("Contoh Positif", width="stretch"):
             st.session_state["pred_input"] = "Aplikasinya bagus bgt, tarif murah dan drivernya ramah!"
             st.rerun()
-        if ex2.button("😐 Contoh Netral", width="stretch"):
+        if ex2.button("Contoh Netral", width="stretch"):
             st.session_state["pred_input"] = "Aplikasinya lumayan biasa aja, cukup standar buat harian."
             st.rerun()
-        if ex3.button("😞 Contoh Negatif", width="stretch"):
+        if ex3.button("Contoh Negatif", width="stretch"):
             st.session_state["pred_input"] = "Aplikasi lemot parah, titik jemput error terus dan sering cancel."
             st.rerun()
 
@@ -775,16 +775,16 @@ with tab4:
             conf = probs.get(pred, 0.0) * 100
 
             meta_map = {
-                "Positif": ("pred-positif"),
-                "Netral": ("pred-netral"),
-                "Negatif": ("pred-negatif"),
+                "Positif": "pred-positif",
+                "Netral": "pred-netral",
+                "Negatif": "pred-negatif",
             }
-            css_class, emoji = meta_map.get(pred, ("pred-netral", "🔍"))
+            css_class = meta_map.get(pred, "pred-netral")
 
             st.markdown(
                 f"""
                 <div class="pred-card {css_class}">
-                    <div class="pred-title">{emoji} Hasil Prediksi Sentimen: {pred.upper()}</div>
+                    <div class="pred-title">Hasil Prediksi Sentimen: {pred.upper()}</div>
                     <div class="pred-conf">Tingkat Keyakinan: {conf:.2f}%</div>
                 </div>
                 """,
