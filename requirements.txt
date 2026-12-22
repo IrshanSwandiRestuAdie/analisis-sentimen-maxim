@@ -1,0 +1,7 @@
+streamlit>=1.50.0
+pandas>=2.0.0
+scikit-learn>=1.4.0
+matplotlib>=3.8.0
+nltk>=3.8.1
+Sastrawi>=1.0.1
+google-play-scraper>=1.2.7
